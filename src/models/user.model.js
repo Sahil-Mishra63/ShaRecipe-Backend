@@ -36,6 +36,14 @@ const userSchema = new mongoose.Schema(
         allergies: {
             type: [String],
             default: []
+        },
+        resetPasswordTokenHash: {
+            type: String,
+            select: false
+        },
+        resetPasswordExpires:{
+            type: Date,
+            select: false
         }
     },
     {
