@@ -25,6 +25,10 @@ const userSchema = new mongoose.Schema(
             default: 'USER',
             required: true
         },
+        isBlocked: {
+            type: Boolean,
+            default: false
+        },
         profileImage: {
             type: String,
             default: ''

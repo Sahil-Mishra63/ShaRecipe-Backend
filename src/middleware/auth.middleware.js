@@ -1,7 +1,8 @@
 
 import jwt from 'jsonwebtoken';
+import User from '../models/user.model.js';
 
-export const protect = (req, res, next) => {
+export const protect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -13,28 +14,54 @@ export const protect = (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1];
-
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+    const user = await User.findById(decoded.userId)
+      .select('_id role isBlocked');
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'User account not found. Please log in again.'
+      });
+    }
+
+    if (user.isBlocked) {
+      return res.status(403).json({
+        success: false,
+        message: 'Your account has been blocked. Please contact the administrator.'
+      });
+    }
+
     req.user = {
-      userId: decoded.userId,
-      role: decoded.role
+      userId: user._id.toString(),
+      role: user.role
     };
 
     next();
 
   } catch (error) {
-    return res.status(401).json({
+    if (error.name === 'JsonWebTokenError' ||
+        error.name === 'TokenExpiredError') {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid or expired authentication token.'
+      });
+    }
+
+    console.error('Authentication middleware error:', error);
+
+    return res.status(500).json({
       success: false,
-      message: 'Invalid or expired authentication token.'
+      message: 'Authentication failed. Please try again.'
     });
   }
 };
 
+
 export const authorizeRoles = (...roles) => {
   return (req, res, next) => {
-    console.log('Logged-in user:', req.user);
-    console.log('Allowed roles:', roles);
+
     if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
@@ -47,8 +74,7 @@ export const authorizeRoles = (...roles) => {
 };
 
 
-
-export const optionalProtect = (req, res, next) => {
+export const optionalProtect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -66,17 +92,44 @@ export const optionalProtect = (req, res, next) => {
     const token = authHeader.split(' ')[1];
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+    const user = await User.findById(decoded.userId)
+      .select('_id role isBlocked');
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'User account not found. Please log in again.'
+      });
+    }
+
+    if (user.isBlocked) {
+      return res.status(403).json({
+        success: false,
+        message: 'Your account has been blocked. Please contact the administrator.'
+      });
+    }
+
     req.user = {
-      userId: decoded.userId,
-      role: decoded.role
+      userId: user._id.toString(),
+      role: user.role
     };
 
     next();
 
   } catch (error) {
-    return res.status(401).json({
+    if (error.name === 'JsonWebTokenError' ||
+        error.name === 'TokenExpiredError') {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid or expired authentication token.'
+      });
+    }
+
+    console.error('Optional authentication middleware error:', error);
+
+    return res.status(500).json({
       success: false,
-      message: 'Invalid or expired authentication token.'
+      message: 'Authentication failed. Please try again.'
     });
   }
 };

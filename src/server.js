@@ -9,6 +9,7 @@ import ratingRoutes from './routes/rating.routes.js';
 import commentRoutes from './routes/comment.routes.js';
 import multer from 'multer';
 import adminRoutes from './routes/admin.routes.js';
+import profileRoutes from './routes/profile.routes.js';
 
 // dotenv.config();
 
@@ -45,6 +46,7 @@ app.use('/api/recipes', recipeRoutes);
 app.use('/api/ratings', ratingRoutes);
 app.use('/api/comments', commentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/profile', profileRoutes);
 
 //start server
 const startServer = async () => {

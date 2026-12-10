@@ -340,3 +340,62 @@ export const moderateComment = async (req, res) => {
         });
     }
 };
+
+// Get all comments for Admin
+export const getAllCommentsForAdmin = async (req, res) => {
+    try {
+        const page = Math.max(1, parseInt(req.query.page) || 1);
+        const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 10));
+        const skip = (page - 1) * limit;
+
+        const { search = '', status = '' } = req.query;
+
+        const filter = {};
+
+        // Search within comment text
+        if (search.trim()) {
+            filter.text = {
+                $regex: search.trim(),
+                $options: 'i'
+            };
+        }
+
+        // Filter by moderation status
+        if (status === 'hidden') {
+            filter.isHidden = true;
+        } else if (status === 'visible') {
+            filter.isHidden = false;
+        }
+
+        const [comments, total] = await Promise.all([
+            Comment.find(filter)
+                .populate('userId', 'name email profileImage role')
+                .populate('recipeId', 'name category')
+                .sort({ createdAt: -1 })
+                .skip(skip)
+                .limit(limit)
+                .lean(),
+
+            Comment.countDocuments(filter)
+        ]);
+
+        return res.status(200).json({
+            success: true,
+            comments,
+            pagination: {
+                total,
+                page,
+                limit,
+                totalPages: Math.ceil(total / limit)
+            }
+        });
+
+    } catch (error) {
+        console.error('Get all comments for Admin error:', error);
+
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to fetch comments.'
+        });
+    }
+};

@@ -136,6 +136,13 @@ export const loginUser = async (req, res) => {
             });
         }
 
+        if (user.isBlocked) {
+            return res.status(403).json({
+                success: false,
+                message: 'Your account has been blocked. Please contact the administrator.'
+            });
+        }
+
         const token = generateToken(user);
         return res.status(200).json({
             success: true,

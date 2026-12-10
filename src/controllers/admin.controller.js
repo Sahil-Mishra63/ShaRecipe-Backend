@@ -27,7 +27,7 @@ export const getDashboardStats = async (req, res) => {
       Comment.countDocuments(),
       Rating.countDocuments(),
       User.find()
-        .select('name email role profileImage createdAt')
+        .select('name email role profileImage isBlocked createdAt')
         .sort({ createdAt: -1 })
         .limit(8)
         .lean()
@@ -128,6 +128,114 @@ export const getAllUsers = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: 'Unable to fetch users.'
+    });
+  }
+};
+
+
+// PATCH /api/admin/users/:id/block
+export const blockUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const user = await User.findById(id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found.'
+      });
+    }
+
+    if (user.role === 'ADMIN') {
+      return res.status(403).json({
+        success: false,
+        message: 'Admin accounts cannot be blocked.'
+      });
+    }
+
+    if (user.isBlocked) {
+      return res.status(400).json({
+        success: false,
+        message: 'This user is already blocked.'
+      });
+    }
+
+    user.isBlocked = true;
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'User blocked successfully.',
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isBlocked: user.isBlocked
+      }
+    });
+
+  } catch (error) {
+    console.error('Block user error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Unable to block user.'
+    });
+  }
+};
+
+
+// PATCH /api/admin/users/:id/unblock
+export const unblockUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const user = await User.findById(id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found.'
+      });
+    }
+
+    if (user.role === 'ADMIN') {
+      return res.status(403).json({
+        success: false,
+        message: 'Admin accounts cannot be modified through this action.'
+      });
+    }
+
+    if (!user.isBlocked) {
+      return res.status(400).json({
+        success: false,
+        message: 'This user is not blocked.'
+      });
+    }
+
+    user.isBlocked = false;
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'User unblocked successfully.',
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isBlocked: user.isBlocked
+      }
+    });
+
+  } catch (error) {
+    console.error('Unblock user error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Unable to unblock user.'
     });
   }
 };

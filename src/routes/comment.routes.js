@@ -6,7 +6,8 @@ import {
     getRecipeComments,
     updateComment,
     deleteComment,
-    moderateComment
+    moderateComment,
+    getAllCommentsForAdmin
 } from '../controllers/comment.controller.js';
 
 import {
@@ -21,6 +22,13 @@ const router = express.Router();
 router.get(
     '/:recipeId',
     getRecipeComments
+);
+
+router.get(
+    '/admin/all',
+    protect,
+    authorizeRoles('ADMIN'),
+    getAllCommentsForAdmin
 );
 
 router.post(
@@ -46,6 +54,7 @@ router.delete(
 
 router.patch(
     '/:id/moderate',
+    protect,
     authorizeRoles('ADMIN'),
     moderateComment
 );
