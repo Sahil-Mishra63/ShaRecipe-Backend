@@ -25,6 +25,7 @@ const transporter = isSmtpConfigured
     })
   : null;
 
+  
 if (!isSmtpConfigured) {
   console.log('SMTP is not configured. Email functionality is disabled.');
 } else {
