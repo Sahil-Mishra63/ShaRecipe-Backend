@@ -44,7 +44,7 @@ export const createComment = async (req, res) => {
             });
         }
 
-        // Replies must belong to a top-level comment on this recipe.
+        // Replies must belong to a top level comment on this recipe.
         if (parentComment) {
             if (!validId(parentComment)) {
                 return res.status(400).json({
@@ -352,7 +352,6 @@ export const getAllCommentsForAdmin = async (req, res) => {
 
         const filter = {};
 
-        // Search within comment text
         if (search.trim()) {
             filter.text = {
                 $regex: search.trim(),
@@ -360,7 +359,6 @@ export const getAllCommentsForAdmin = async (req, res) => {
             };
         }
 
-        // Filter by moderation status
         if (status === 'hidden') {
             filter.isHidden = true;
         } else if (status === 'visible') {

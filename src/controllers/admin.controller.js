@@ -4,7 +4,7 @@ import Recipe from '../models/recipe.model.js';
 import Comment from '../models/comment.model.js';
 import Rating from '../models/rating.model.js';
 
-// GET /api/admin/dashboard/stats
+// GET /api/admin/dashboard/stats - fetches overall platform statistics for the admin dashboard.
 export const getDashboardStats = async (req, res) => {
   try {
     const [
@@ -58,7 +58,7 @@ export const getDashboardStats = async (req, res) => {
 };
 
 
-// GET /api/admin/users?page=1&limit=10&search=&role=
+// GET /api/admin/users - Fetches users with pagination and optional search and role filters.
 export const getAllUsers = async (req, res) => {
   try {
     const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
@@ -133,7 +133,7 @@ export const getAllUsers = async (req, res) => {
 };
 
 
-// PATCH /api/admin/users/:id/block
+// PATCH /api/admin/users/:id/block - Blocks a user account and prevents the user from accessing protected features.
 export const blockUser = async (req, res) => {
   try {
     const { id } = req.params;
@@ -187,7 +187,7 @@ export const blockUser = async (req, res) => {
 };
 
 
-// PATCH /api/admin/users/:id/unblock
+// PATCH /api/admin/users/:id/unblock  - Restores access to a previously blocked user account.
 export const unblockUser = async (req, res) => {
   try {
     const { id } = req.params;

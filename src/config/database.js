@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 
+// Establishes a connection to the MongoDB Atlas database.
 const connectDB = async () => {
     try{
         await mongoose.connect(process.env.MONGODB_URI);

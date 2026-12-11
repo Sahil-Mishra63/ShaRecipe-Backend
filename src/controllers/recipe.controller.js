@@ -34,7 +34,7 @@ const getRecipePayload = (body) => {
 
 const validId = (id) => mongoose.isValidObjectId(id);
 
-
+// Used to create a new recipe.
 export const createRecipe = async (req, res) => {
   try {
     const recipeData = getRecipePayload(req.body);
@@ -90,7 +90,7 @@ export const createRecipe = async (req, res) => {
   }
 };
 
-
+// Used to get the published recipes.
 export const getPublishedRecipes = async (req, res) => {
   try {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
@@ -158,7 +158,7 @@ export const getPublishedRecipes = async (req, res) => {
   }
 };
 
-
+// Used to fetch the published recipes by their ids.
 export const getRecipeById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -211,7 +211,7 @@ export const getRecipeById = async (req, res) => {
   }
 };
 
-
+// Used to fetch the recipes created by the perticular creator.
 export const getMyRecipes = async (req, res) => {
   try {
     const recipes = await Recipe.find({
@@ -234,7 +234,7 @@ export const getMyRecipes = async (req, res) => {
   }
 };
 
-
+// Used to modify and update the existing recipe.
 export const updateRecipe = async (req, res) => {
   try {
     const { id } = req.params;
@@ -310,7 +310,7 @@ export const updateRecipe = async (req, res) => {
   }
 };
 
-
+// Used to delete an existing recipe.
 export const deleteRecipe = async (req, res) => {
   try {
     const { id } = req.params;
@@ -406,7 +406,7 @@ export const getAllRecipesForAdmin = async (req, res) => {
   }
 };
 
-
+// Used to upload a image for the recipe.
 export const uploadRecipeImage = async (req, res) => {
   try {
     if (!req.file) {

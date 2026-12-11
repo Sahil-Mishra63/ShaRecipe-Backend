@@ -18,12 +18,14 @@ import {
 
 const router = express.Router();
 
-
+// Restrict all admin routes to authenticated ADMIN users.
 router.use(protect, authorizeRoles('ADMIN'));
 
+// Admin dashboard statistics and user management routes.
 router.get('/dashboard/stats', getDashboardStats);
 router.get('/users', getAllUsers);
 
+// Block or restore a user's account.
 router.patch('/users/:id/block', blockUser);
 router.patch('/users/:id/unblock', unblockUser);
 

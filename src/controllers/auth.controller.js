@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { sendEmail } from '../config/mail.js';
 import { passwordResetEmail } from '../utils/emailTemplate.js';
 
+// Generates a JWT containing the user's ID and role.
 const generateToken = (user) => {
     if(!process.env.JWT_SECRET){
         throw new Error('JWT_SECRET is not configured.');
@@ -22,6 +23,7 @@ const generateToken = (user) => {
     );
 };
 
+// Registers a new user after validating details and hashing the password.
 export const registerUser = async(req, res) => {
     try{
         const {name, email, password, role} = req.body;
@@ -100,6 +102,7 @@ export const registerUser = async(req, res) => {
     }
 };
 
+// Authenticates an existing user and returns a JWT for authorized access.
 export const loginUser = async (req, res) => {
     try{
         const {email, password} = req.body;
@@ -165,7 +168,7 @@ export const loginUser = async (req, res) => {
     }
 };
 
-
+// Generates a password reset token and emails the reset link.
 export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
@@ -240,7 +243,7 @@ export const forgotPassword = async (req, res) => {
   }
 };
 
-
+// Verifies the reset token and securely updates the user's password.
 export const resetPassword = async (req, res) => {
   try {
     const { token, newPassword } = req.body;

@@ -2,6 +2,7 @@
 import User from '../models/user.model.js';
 import cloudinary from '../config/cloudinary.js';
 
+//Fetches the authenticated user's profile.
 export const getMyProfile = async (req, res) => {
     try {
         const user = await User.findById(req.user.userId)
@@ -29,7 +30,7 @@ export const getMyProfile = async (req, res) => {
     }
 };
 
-
+// Validates and updates the authenticated user's profile information.
 export const updateMyProfile = async (req, res) => {
     try {
         const { name, dietaryPreferences, allergies } = req.body;
@@ -118,7 +119,7 @@ export const updateMyProfile = async (req, res) => {
     }
 };
 
-
+// Uploads the profile image to Cloudinary and saves its URL in the user's account.
 export const uploadProfileImage = async (req, res) => {
     try {
         if (!req.file) {

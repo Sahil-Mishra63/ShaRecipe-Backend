@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import MealPlan from '../models/mealPlan.model.js';
 import Recipe from '../models/recipe.model.js';
 
+// It normalizes any given date to the Monday of its week.
 const getWeekStart = (dateValue) => {
     const date = new Date(dateValue);
 
@@ -27,6 +28,7 @@ const formatDate = (date) => {
   return date.toISOString().split('T')[0];
 };
 
+// Populates recipe details inside the saved meal plan.
 const populateMealPlan = (query) => {
   return query.populate({
     path: 'days.meals.recipes.recipeId',
@@ -34,7 +36,7 @@ const populateMealPlan = (query) => {
   });
 };
 
-// GET /api/meal-plans/week?weekStartDate=2026-12-07
+// GET /api/meal-plans - Fetches the authenticated user's meal plan for a selected week.
 export const getWeeklyMealPlan = async (req, res) => {
   try {
     const { weekStartDate } = req.query;
@@ -77,7 +79,7 @@ export const getWeeklyMealPlan = async (req, res) => {
   }
 };
 
-// PUT /api/meal-plans/week
+// PUT /api/meal-plans/week - Saves the authenticated user's weekly meal plan.
 export const saveWeeklyMealPlan = async (req, res) => {
   try {
     const { weekStartDate, days } = req.body;
@@ -255,7 +257,7 @@ export const saveWeeklyMealPlan = async (req, res) => {
   }
 };
 
-// DELETE /api/meal-plans/week?weekStartDate=2026-12-07
+// DELETE /api/meal-plans - Deletes the authenticated user's meal plan for the selected week.
 export const deleteWeeklyMealPlan = async (req, res) => {
   try {
     const { weekStartDate } = req.query;

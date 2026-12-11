@@ -4,6 +4,7 @@ import { registerUser, loginUser, forgotPassword, resetPassword } from '../contr
 
 const router = express.Router();
 
+// Limit password recovery requests .
 const forgotPasswordLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
@@ -26,9 +27,11 @@ const resetPasswordLimiter = rateLimit({
   }
 });
 
+// Public authentication routes.
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 
+// Password recovery routes with rate limiting.
 router.post('/forgot-password', forgotPasswordLimiter, forgotPassword);
 router.post('/reset-password', resetPasswordLimiter, resetPassword);
 

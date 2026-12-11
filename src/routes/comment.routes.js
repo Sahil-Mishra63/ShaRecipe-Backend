@@ -19,11 +19,13 @@ const router = express.Router();
 
 // router.use(protect);
 
+// Public route to retrieve comments for a recipe.
 router.get(
     '/:recipeId',
     getRecipeComments
 );
 
+// Admin only route to view all comments.
 router.get(
     '/admin/all',
     protect,
@@ -31,6 +33,7 @@ router.get(
     getAllCommentsForAdmin
 );
 
+// Allow registered users and recipe creators to add comments.
 router.post(
     '/:recipeId',
     protect,
@@ -38,6 +41,7 @@ router.post(
     createComment
 );
 
+// Allow users to update their comments.
 router.put(
     '/:id',
     protect,
@@ -45,6 +49,7 @@ router.put(
     updateComment
 );
 
+// Allow users to delete comments.
 router.delete(
     '/:id',
     protect,
@@ -52,6 +57,7 @@ router.delete(
     deleteComment
 );
 
+// Admin only route to hide or restore comments.
 router.patch(
     '/:id/moderate',
     protect,

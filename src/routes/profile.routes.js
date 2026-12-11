@@ -10,11 +10,15 @@ import {
 
 const router = express.Router();
 
+
+// Require authentication for all profile operations.
 router.use(protect);
 
+// Retrieve and update the logged in user's profile.
 router.get('/me', getMyProfile);
 router.patch('/me', updateMyProfile);
 
+// Upload a profile image using Multer middleware.
 router.post('/upload-image', upload.single('image'), uploadProfileImage);
 
 export default router;

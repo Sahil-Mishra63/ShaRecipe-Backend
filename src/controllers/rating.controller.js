@@ -5,6 +5,7 @@ import Recipe from '../models/recipe.model.js';
 
 const validId = (id) => mongoose.isValidObjectId(id);
 
+// Updates a recipe's average rating and total rating count.
 const updateRecipeAverage = async (recipeId) => {
     const result = await Rating.aggregate([
         {
@@ -35,7 +36,7 @@ const updateRecipeAverage = async (recipeId) => {
     };
 };
 
-// Add or update the logged-in user's rating
+// Allows an authenticated user to submit or update their rating for a recipe.
 export const submitRating = async (req, res) => {
     try {
         const { recipeId } = req.params;
@@ -110,7 +111,7 @@ export const submitRating = async (req, res) => {
     }
 };
 
-// Get recipe rating summary and current user's rating
+// Retrieves a recipe's rating summary and the current user's rating, if available.
 export const getRecipeRatings = async (req, res) => {
     try {
         const { recipeId } = req.params;
